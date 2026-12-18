@@ -36,7 +36,7 @@ public class Product
     {
         ValidateQuantity(quantity);
 
-        StockQuantity += quantity;
+        StockQuantity = checked(StockQuantity + quantity);
     }
 
     public void DecreaseStock(int quantity)
