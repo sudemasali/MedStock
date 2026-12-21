@@ -1,9 +1,8 @@
-﻿using System.Runtime.InteropServices;
-using MedStock.Domain.Entities;
+﻿using MedStock.Domain.Entities;
 
 namespace MedStock.UnitTests;
 
-public class ProductTest1
+public class ProductTest
 {
     [Fact]
     public void IncreaseStock_WhenQuantityIsPositive_ShouldIncreaseStock()
@@ -43,6 +42,8 @@ public class ProductTest1
 
         Assert.Throws<InvalidOperationException>(
             () => product.DecreaseStock(25));
+
+        Assert.Equal(20, product.StockQuantity);
 
     }
 
@@ -141,4 +142,5 @@ public class ProductTest1
         
         Assert.Equal(int.MaxValue,product.StockQuantity);
     }
+
 }
